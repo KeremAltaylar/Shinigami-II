@@ -139,29 +139,34 @@ function windowResized() {
       0.1
     );
   }
-  // push();
-  // noStroke();
-  // background(255);
-  // rectMode(RADIUS);
-  // fill(255);
-  // //fill(alpha(50));
-  // rect(
-  //   windowWidth / 2,
-  //   windowHeight / 2,
-  //   windowWidth / 2 - 30,
-  //   windowHeight / 2 - 30
-  // );
-
-  // rectMode(RADIUS);
-  // fill(29, 1 * sin(millis() * 1000));
-  // noStroke();
-  // rect(
-  //   windowWidth / 2,
-  //   windowHeight / 2,
-  //   windowWidth / 2 - 30,
-  //   windowHeight / 2 - 30
-  // );
-  // pop();
+}
+function mousePressed() {
+  background(29);
+  indexk = 0;
+  loop();
+  cols = floor(windowWidth / scl);
+  rows = floor(windowHeight / scl);
+  flowfield = new Array(cols * rows);
+  for (i = 0; i < 1000; i++) {
+    particles[i] = new Particle(
+      cr - i / conscol,
+      cb - i / conscol,
+      cg - i / conscol,
+      fxrandRange(0, windowWidth, 1),
+      fxrandRange(0, windowHeight, 1),
+      0.1
+    );
+  }
+  for (i = 0; i < 1000; i++) {
+    particles2[i] = new Particle2(
+      fr,
+      fb,
+      fg,
+      (fxrand() * windowWidth) / 2,
+      (fxrand() * windowHeight) / 2,
+      0.1
+    );
+  }
 }
 
 function fxrandRange(min, max, step) {
